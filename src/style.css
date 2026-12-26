@@ -138,10 +138,9 @@ h1 {
   flex: 1;
 }
 
-.lesson-text .ch.done {
-  background: #a8d8f0;
-  color: #0a1a24;
-  border-radius: 3px;
+.lesson-text .line .done {
+  background: #2f6fed;
+  color: #fff;
 }
 
 .lesson-select {
@@ -172,4 +171,34 @@ h1 {
 .lesson-select select:focus {
   outline: none;
   border-color: var(--key-pressed);
+}
+
+.lesson-morse {
+  width: 100%;
+  max-width: 900px;
+}
+
+.lesson-morse label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--key-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lesson-morse input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--key-pressed);
+  cursor: pointer;
+}
+
+.lesson-stats {
+  width: 100%;
+  max-width: 900px;
+  color: var(--key-text);
+  font-size: 1rem;
+  font-weight: 500;
 }

@@ -1,4 +1,3 @@
-keyboard-trainer/.git/*
 keyboard-trainer/.kilo/*
 keyboard-trainer/.vscode/*
 keyboard-trainer/.idea/*

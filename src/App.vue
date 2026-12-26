@@ -2,7 +2,22 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Keyboard from './components/Keyboard.vue'
 import { rows } from './keyboardLayout.js'
+import { createMorsePlayer } from './morse.js'
 import lessonsRaw from '../keys-lessons.txt?raw'
+import settingsRaw from '../settings.ini?raw'
+
+function iniValue(raw, key) {
+  const match = raw.match(new RegExp(`^\\s*${key}\\s*[=:]\\s*(.+?)\\s*$`, 'im'))
+  return match ? match[1] : null
+}
+
+const speedSymbolsPerMinute = parseInt(
+  iniValue(settingsRaw, 'speed_symbols_per_minute') ?? '0',
+  10
+)
+const wpm = Math.round(speedSymbolsPerMinute / 5)
+const morseUnit =
+  speedSymbolsPerMinute > 0 ? 6 / speedSymbolsPerMinute : 0.1
 
 const charToCode = { ' ': 'Space' }
 for (const row of rows) {
@@ -65,16 +80,30 @@ function generateText(lesson) {
   return words.join(' ')
 }
 
+const MORSE_STORAGE_KEY = 'keyboard-trainer:morse'
+const morsePlayer = createMorsePlayer({ unit: morseUnit })
+
 const saved = localStorage.getItem(STORAGE_KEY)
 const selected = ref(lessons.includes(saved) ? saved : (lessons[0] ?? ''))
 const text = ref('')
 const typedIndex = ref(0)
+const errors = ref(0)
+const morseEnabled = ref(localStorage.getItem(MORSE_STORAGE_KEY) === 'true')
 
-const chars = computed(() =>
-  text.value.split('').map((ch, i) => ({
-    ch,
-    done: i < typedIndex.value
-  }))
+watch(morseEnabled, (value) => {
+  localStorage.setItem(MORSE_STORAGE_KEY, String(value))
+})
+
+const doneText = computed(() => text.value.slice(0, typedIndex.value))
+const restText = computed(() => text.value.slice(typedIndex.value))
+const completed = computed(
+  () => text.value.length > 0 && typedIndex.value >= text.value.length
+)
+const symbolsCount = computed(
+  () => [...text.value].filter((ch) => ch !== ' ').length
+)
+const spacesCount = computed(
+  () => [...text.value].filter((ch) => ch === ' ').length
 )
 
 watch(
@@ -83,6 +112,7 @@ watch(
     localStorage.setItem(STORAGE_KEY, lesson)
     text.value = generateText(lesson)
     typedIndex.value = 0
+    errors.value = 0
   },
   { immediate: true }
 )
@@ -95,6 +125,9 @@ function onKeyDown(e) {
   if (e.key === expected || e.code === charToCode[expected]) {
     e.preventDefault()
     typedIndex.value += 1
+    if (morseEnabled.value) morsePlayer.symbol(expected)
+  } else if (e.key.length === 1) {
+    errors.value += 1
   }
 }
 
@@ -108,14 +141,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
     <p class="hint">Нажмите любую клавишу — она подсветится.</p>
 
     <div class="lesson-text">
-      <span class="line"
-        ><span
-          v-for="(c, i) in chars"
-          :key="i"
-          :class="['ch', { done: c.done }]"
-          >{{ c.ch }}</span
-        ></span
-      >
+      <span class="line"><span class="done">{{ doneText }}</span>{{ restText }}</span>
     </div>
 
     <Keyboard />
@@ -128,6 +154,17 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
           {{ lesson }}
         </option>
       </select>
+    </div>
+
+    <div class="lesson-morse">
+      <label>
+        <input type="checkbox" v-model="morseEnabled" />
+        Генерировать код Морзе {{ speedSymbolsPerMinute }} сим./мин. ({{ wpm }} WPM)
+      </label>
+    </div>
+
+    <div v-if="completed" class="lesson-stats">
+      Символов {{ symbolsCount }}, пробелов {{ spacesCount }}, ошибок ввода {{ errors }}
     </div>
   </main>
 </template>
