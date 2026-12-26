@@ -1,0 +1,30 @@
+[LESSON]
+symbols_in_lesson = 100
+Basic: df jk
+Basic: as l;
+Basic: vb nm
+Basic: tg yh
+Basic: er ui
+Basic: qw op
+Basic: xc , .
+Basic: z ! ? /
+Words: Alphabet
+Words: Short words
+Words: Long words
+Words: Capital letters
+Punctuation: , . ; :
+Punctuation: ( ) ' "
+Punctuation: ! ? - /
+Punctuation: all symbols
+Numbers: 56 78
+Numbers: 34 90
+Numbers: 12 - =
+Numbers: 1 - 99
+Numbers: % ^ & *
+Numbers: # $ ( )
+Numbers: ! @ _ +
+Numbers: all together
+Symbols: ` [ ] \
+Symbols: ~ { } |
+Symbols: ~ < >
+Symbols: all together

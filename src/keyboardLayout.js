@@ -1,0 +1,73 @@
+export const rows = [
+  [
+    { code: 'Backquote', label: '`', alt: '~' },
+    { code: 'Digit1', label: '1', alt: '!' },
+    { code: 'Digit2', label: '2', alt: '@' },
+    { code: 'Digit3', label: '3', alt: '#' },
+    { code: 'Digit4', label: '4', alt: '$' },
+    { code: 'Digit5', label: '5', alt: '%' },
+    { code: 'Digit6', label: '6', alt: '^' },
+    { code: 'Digit7', label: '7', alt: '&' },
+    { code: 'Digit8', label: '8', alt: '*' },
+    { code: 'Digit9', label: '9', alt: '(' },
+    { code: 'Digit0', label: '0', alt: ')' },
+    { code: 'Minus', label: '-', alt: '_' },
+    { code: 'Equal', label: '=', alt: '+' },
+    { code: 'Backspace', label: 'Backspace', grow: 2, mod: true }
+  ],
+  [
+    { code: 'Tab', label: 'Tab', grow: 1.5, mod: true },
+    { code: 'KeyQ', label: 'Q' },
+    { code: 'KeyW', label: 'W' },
+    { code: 'KeyE', label: 'E' },
+    { code: 'KeyR', label: 'R' },
+    { code: 'KeyT', label: 'T' },
+    { code: 'KeyY', label: 'Y' },
+    { code: 'KeyU', label: 'U' },
+    { code: 'KeyI', label: 'I' },
+    { code: 'KeyO', label: 'O' },
+    { code: 'KeyP', label: 'P' },
+    { code: 'BracketLeft', label: '[', alt: '{' },
+    { code: 'BracketRight', label: ']', alt: '}' },
+    { code: 'Backslash', label: '\\', alt: '|', grow: 1.5 }
+  ],
+  [
+    { code: 'CapsLock', label: 'Caps Lock', grow: 1.75, mod: true },
+    { code: 'KeyA', label: 'A', home: true },
+    { code: 'KeyS', label: 'S', home: true },
+    { code: 'KeyD', label: 'D', home: true },
+    { code: 'KeyF', label: 'F', home: true, bump: true },
+    { code: 'KeyG', label: 'G' },
+    { code: 'KeyH', label: 'H' },
+    { code: 'KeyJ', label: 'J', home: true, bump: true },
+    { code: 'KeyK', label: 'K', home: true },
+    { code: 'KeyL', label: 'L', home: true },
+    { code: 'Semicolon', label: ';', alt: ':' },
+    { code: 'Quote', label: "'", alt: '"' },
+    { code: 'Enter', label: 'Enter', grow: 2.25, mod: true }
+  ],
+  [
+    { code: 'ShiftLeft', label: 'Shift', grow: 2.25, mod: true },
+    { code: 'KeyZ', label: 'Z' },
+    { code: 'KeyX', label: 'X' },
+    { code: 'KeyC', label: 'C' },
+    { code: 'KeyV', label: 'V' },
+    { code: 'KeyB', label: 'B' },
+    { code: 'KeyN', label: 'N' },
+    { code: 'KeyM', label: 'M' },
+    { code: 'Comma', label: ',', alt: '<' },
+    { code: 'Period', label: '.', alt: '>' },
+    { code: 'Slash', label: '/', alt: '?' },
+    { code: 'ShiftRight', label: 'Shift', grow: 2.75, mod: true }
+  ],
+  [
+    { code: 'ControlLeft', label: 'Ctrl', grow: 1.25, mod: true },
+    { code: 'MetaLeft', label: 'Win', grow: 1.25, mod: true },
+    { code: 'AltLeft', label: 'Alt', grow: 1.25, mod: true },
+    { code: 'Space', label: '', grow: 6.25 },
+    { code: 'AltRight', label: 'Alt', grow: 1.25, mod: true },
+    { code: 'MetaRight', label: 'Win', grow: 1.25, mod: true },
+    { code: 'ContextMenu', label: 'Menu', grow: 1.25, mod: true },
+    { code: 'ControlRight', label: 'Ctrl', grow: 1.25, mod: true }
+  ]
+]

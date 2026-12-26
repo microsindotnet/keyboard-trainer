@@ -1,0 +1,175 @@
+:root {
+  --key-bg: #2b2f3a;
+  --key-bg-mod: #23262f;
+  --key-bg-home: #333b4d;
+  --key-border: #3d4453;
+  --key-text: #e7eaf0;
+  --key-alt: #9299a8;
+  --key-pressed: #4f8cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #14161c;
+  color: #e7eaf0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  color: var(--key-alt);
+  font-size: 0.9rem;
+}
+
+.keyboard {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #1b1e26;
+  border-radius: 12px;
+  border: 1px solid #262a34;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 8px;
+}
+
+.key {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--key-bg);
+  border: 1px solid var(--key-border);
+  border-radius: 7px;
+  color: var(--key-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  user-select: none;
+  transition: background 0.05s, transform 0.05s;
+}
+
+.key.mod {
+  background: var(--key-bg-mod);
+  font-size: 0.7rem;
+  color: var(--key-alt);
+}
+
+.key.home {
+  background: var(--key-bg-home);
+}
+
+.key.bump::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 2px;
+  background: var(--key-alt);
+  border-radius: 1px;
+}
+
+.key .alt {
+  font-size: 0.65rem;
+  color: var(--key-alt);
+  line-height: 1;
+}
+
+.key.pressed {
+  background: var(--key-pressed);
+  border-color: var(--key-pressed);
+  color: #fff;
+  transform: translateY(1px);
+}
+
+.key.pressed .alt {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.lesson-text {
+  width: 100%;
+  max-width: 900px;
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #1b1e26;
+  border: 1px solid #262a34;
+  border-radius: 12px;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  color: var(--key-text);
+  word-break: break-word;
+}
+
+.lesson-text .line {
+  flex: 1;
+}
+
+.lesson-text .ch.done {
+  background: #a8d8f0;
+  color: #0a1a24;
+  border-radius: 3px;
+}
+
+.lesson-select {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lesson-select label {
+  color: var(--key-alt);
+  font-size: 0.9rem;
+}
+
+.lesson-select select {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  background: #1b1e26;
+  color: var(--key-text);
+  border: 1px solid var(--key-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lesson-select select:focus {
+  outline: none;
+  border-color: var(--key-pressed);
+}

@@ -1,0 +1,9 @@
+keyboard-trainer/.git/*
+keyboard-trainer/.kilo/*
+keyboard-trainer/.vscode/*
+keyboard-trainer/.idea/*
+keyboard-trainer/doc/*
+keyboard-trainer/node_modules/*
+keyboard-trainer/dist/*
+keyboard-trainer/*.log
+keyboard-trainer/*.tsbuildinfo
