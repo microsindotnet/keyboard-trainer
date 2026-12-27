@@ -176,6 +176,10 @@ h1 {
 .lesson-morse {
   width: 100%;
   max-width: 900px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
 .lesson-morse label {
@@ -193,6 +197,22 @@ h1 {
   height: 1rem;
   accent-color: var(--key-pressed);
   cursor: pointer;
+}
+
+.lesson-morse input[type='number'] {
+  width: 5rem;
+  padding: 0.4rem 0.5rem;
+  background: #1b1e26;
+  color: var(--key-text);
+  border: 1px solid var(--key-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.lesson-morse input[type='number']:focus {
+  outline: none;
+  border-color: var(--key-pressed);
 }
 
 .lesson-stats {

@@ -124,12 +124,16 @@ const INTER_SYMBOL_UNITS = 3
 const INTER_WORD_UNITS = 7
 
 export function createMorsePlayer(options = {}) {
-  const unit = options.unit ?? 0.12
+  let unit = options.unit ?? 0.12
   const freq = options.freq ?? 660
   const volume = options.volume ?? 0.2
 
   let cursor = 0
   let previousKind = null
+
+  function setUnit(value) {
+    if (Number.isFinite(value) && value > 0) unit = value
+  }
 
   function playElements(morse, start) {
     const ctx = getAudioContext()
@@ -169,5 +173,5 @@ export function createMorsePlayer(options = {}) {
     previousKind = 'symbol'
   }
 
-  return { symbol }
+  return { symbol, setUnit }
 }

@@ -4,20 +4,21 @@ import Keyboard from './components/Keyboard.vue'
 import { rows } from './keyboardLayout.js'
 import { createMorsePlayer } from './morse.js'
 import lessonsRaw from '../keys-lessons.txt?raw'
-import settingsRaw from '../settings.ini?raw'
 
-function iniValue(raw, key) {
-  const match = raw.match(new RegExp(`^\\s*${key}\\s*[=:]\\s*(.+?)\\s*$`, 'im'))
-  return match ? match[1] : null
-}
-
-const speedSymbolsPerMinute = parseInt(
-  iniValue(settingsRaw, 'speed_symbols_per_minute') ?? '0',
-  10
+const SPEED_STORAGE_KEY = 'keyboard-trainer:speed'
+const DEFAULT_SPEED = 60
+const savedSpeed = parseInt(localStorage.getItem(SPEED_STORAGE_KEY) ?? '', 10)
+const speed = ref(
+  Number.isFinite(savedSpeed) && savedSpeed > 0 ? savedSpeed : DEFAULT_SPEED
 )
-const wpm = Math.round(speedSymbolsPerMinute / 5)
-const morseUnit =
-  speedSymbolsPerMinute > 0 ? 6 / speedSymbolsPerMinute : 0.1
+const speedValue = computed(() => {
+  const n = Number(speed.value)
+  return Number.isFinite(n) && n > 0 ? n : 0
+})
+const wpm = computed(() => Math.round(speedValue.value / 5))
+const morseUnit = computed(() =>
+  speedValue.value > 0 ? 6 / speedValue.value : 0.1
+)
 
 const charToCode = { ' ': 'Space' }
 for (const row of rows) {
@@ -81,7 +82,12 @@ function generateText(lesson) {
 }
 
 const MORSE_STORAGE_KEY = 'keyboard-trainer:morse'
-const morsePlayer = createMorsePlayer({ unit: morseUnit })
+const morsePlayer = createMorsePlayer({ unit: morseUnit.value })
+
+watch(morseUnit, (value) => morsePlayer.setUnit(value))
+watch(speed, (value) => {
+  localStorage.setItem(SPEED_STORAGE_KEY, String(value))
+})
 
 const saved = localStorage.getItem(STORAGE_KEY)
 const selected = ref(lessons.includes(saved) ? saved : (lessons[0] ?? ''))
@@ -159,7 +165,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
     <div class="lesson-morse">
       <label>
         <input type="checkbox" v-model="morseEnabled" />
-        Генерировать код Морзе {{ speedSymbolsPerMinute }} сим./мин. ({{ wpm }} WPM)
+        Генерировать код Морзе
+      </label>
+      <label class="lesson-speed">
+        Скорость
+        <input type="number" v-model.number="speed" min="1" step="1" />
+        сим./мин. ({{ wpm }} WPM)
       </label>
     </div>
 
