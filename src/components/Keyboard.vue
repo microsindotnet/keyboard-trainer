@@ -2,6 +2,13 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { rows } from '../keyboardLayout.js'
 
+defineProps({
+  highlighted: {
+    type: Set,
+    default: () => new Set()
+  }
+})
+
 const pressed = ref(new Set())
 
 function onKeyDown(e) {
@@ -37,6 +44,7 @@ onUnmounted(() => {
           mod: key.mod,
           home: key.home,
           bump: key.bump,
+          highlighted: highlighted.has(key.code),
           pressed: pressed.has(key.code)
         }"
         :style="{ flexGrow: key.grow || 1 }"

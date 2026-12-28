@@ -1,16 +1,20 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Keyboard from './components/Keyboard.vue'
+import MorseTables from './components/MorseTables.vue'
 import { rows } from './keyboardLayout.js'
 import { createMorsePlayer } from './morse.js'
 import lessonsRaw from '../keys-lessons.txt?raw'
 
 const SPEED_STORAGE_KEY = 'keyboard-trainer:speed'
 const DEFAULT_SPEED = 60
-const savedSpeed = parseInt(localStorage.getItem(SPEED_STORAGE_KEY) ?? '', 10)
-const speed = ref(
-  Number.isFinite(savedSpeed) && savedSpeed > 0 ? savedSpeed : DEFAULT_SPEED
-)
+
+function loadSavedSpeed() {
+  const value = Number(localStorage.getItem(SPEED_STORAGE_KEY))
+  return Number.isInteger(value) && value > 0 ? value : DEFAULT_SPEED
+}
+
+const speed = ref(loadSavedSpeed())
 const speedValue = computed(() => {
   const n = Number(speed.value)
   return Number.isFinite(n) && n > 0 ? n : 0
@@ -96,8 +100,22 @@ const typedIndex = ref(0)
 const errors = ref(0)
 const morseEnabled = ref(localStorage.getItem(MORSE_STORAGE_KEY) === 'true')
 
+const showTables = ref(window.location.hash === '#tables')
+function onHashChange() {
+  showTables.value = window.location.hash === '#tables'
+}
+
 watch(morseEnabled, (value) => {
   localStorage.setItem(MORSE_STORAGE_KEY, String(value))
+})
+
+const lessonKeys = computed(() => {
+  const codes = new Set()
+  for (const ch of lessonSymbols(selected.value)) {
+    const code = charToCode[ch]
+    if (code) codes.add(code)
+  }
+  return codes
 })
 
 const doneText = computed(() => text.value.slice(0, typedIndex.value))
@@ -124,6 +142,7 @@ watch(
 )
 
 function onKeyDown(e) {
+  if (showTables.value) return
   if (e.ctrlKey || e.altKey || e.metaKey) return
   const expected = text.value[typedIndex.value]
   if (expected === undefined) return
@@ -137,12 +156,19 @@ function onKeyDown(e) {
   }
 }
 
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeyDown)
+  window.addEventListener('hashchange', onHashChange)
+})
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeyDown)
+  window.removeEventListener('hashchange', onHashChange)
+})
 </script>
 
 <template>
-  <main class="app">
+  <MorseTables v-if="showTables" />
+  <main v-else class="app">
     <h1>Тренажёр слепой печати</h1>
     <p class="hint">Нажмите любую клавишу — она подсветится.</p>
 
@@ -150,7 +176,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
       <span class="line"><span class="done">{{ doneText }}</span>{{ restText }}</span>
     </div>
 
-    <Keyboard />
+    <Keyboard :highlighted="lessonKeys" />
 
     <div class="lesson-select">
       <label for="lesson">Урок</label>
@@ -167,11 +193,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
         <input type="checkbox" v-model="morseEnabled" />
         Генерировать код Морзе
       </label>
-      <label class="lesson-speed">
+      <label v-if="morseEnabled" class="lesson-speed">
         Скорость
         <input type="number" v-model.number="speed" min="1" step="1" />
         сим./мин. ({{ wpm }} WPM)
       </label>
+      <a v-if="morseEnabled" class="link-button" href="#tables">
+        Справочник напевов
+      </a>
     </div>
 
     <div v-if="completed" class="lesson-stats">

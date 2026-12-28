@@ -6,6 +6,7 @@
   --key-text: #e7eaf0;
   --key-alt: #9299a8;
   --key-pressed: #4f8cff;
+  --key-highlight: #ffb454;
 }
 
 * {
@@ -103,6 +104,20 @@ h1 {
   font-size: 0.65rem;
   color: var(--key-alt);
   line-height: 1;
+}
+
+.key.highlighted {
+  border-color: var(--key-highlight);
+  box-shadow: inset 0 0 0 1px var(--key-highlight);
+  color: var(--key-highlight);
+}
+
+.key.highlighted .alt {
+  color: var(--key-highlight);
+}
+
+.key.highlighted.bump::after {
+  background: var(--key-highlight);
 }
 
 .key.pressed {
@@ -221,4 +236,99 @@ h1 {
   color: var(--key-text);
   font-size: 1rem;
   font-weight: 500;
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  background: #1b1e26;
+  color: var(--key-text);
+  border: 1px solid var(--key-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.link-button:hover {
+  border-color: var(--key-pressed);
+  background: #23262f;
+}
+
+.tables-screen {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tables-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tables-header h1 {
+  font-size: 1.4rem;
+}
+
+.tables-group h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  color: var(--key-text);
+}
+
+.tables-group table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1b1e26;
+  border: 1px solid #262a34;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tables-group th,
+.tables-group td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #262a34;
+}
+
+.tables-group thead th {
+  background: #23262f;
+  color: var(--key-alt);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tables-group tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tables-group .sym {
+  width: 4rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.tables-group .code {
+  width: 9rem;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.15em;
+  color: var(--key-pressed);
+}
+
+.tables-group .chant {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  color: var(--key-text);
 }
