@@ -101,6 +101,7 @@ const text = ref('')
 const typedIndex = ref(0)
 const errors = ref(0)
 const morseEnabled = ref(localStorage.getItem(MORSE_STORAGE_KEY) === 'true')
+const lessonSelect = ref(null)
 
 const showTables = ref(window.location.hash === '#tables')
 function onHashChange() {
@@ -148,6 +149,7 @@ watch(
     text.value = generateText(lesson)
     typedIndex.value = 0
     errors.value = 0
+    lessonSelect.value?.blur()
   },
   { immediate: true }
 )
@@ -193,7 +195,7 @@ onUnmounted(() => {
 
     <div class="lesson-select">
       <label for="lesson">Урок</label>
-      <select id="lesson" v-model="selected">
+      <select id="lesson" ref="lessonSelect" v-model="selected">
         <option value="" disabled>Выберите комбинацию</option>
         <option v-for="lesson in lessons" :key="lesson" :value="lesson">
           {{ lesson }}
