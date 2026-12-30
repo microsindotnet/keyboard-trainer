@@ -1,8 +1,10 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Keyboard from './components/Keyboard.vue'
+import Hands from './components/Hands.vue'
 import MorseTables from './components/MorseTables.vue'
 import { rows } from './keyboardLayout.js'
+import { codeToFinger } from './fingers.js'
 import { createMorsePlayer } from './morse.js'
 import lessonsRaw from '../keys-lessons.txt?raw'
 
@@ -120,6 +122,15 @@ const lessonKeys = computed(() => {
 
 const doneText = computed(() => text.value.slice(0, typedIndex.value))
 const restText = computed(() => text.value.slice(typedIndex.value))
+const activeFingers = computed(() => {
+  const expected = text.value[typedIndex.value]
+  if (expected === undefined) return []
+  const code = charToCode[expected]
+  if (!code) return []
+  const finger = codeToFinger[code]
+  if (!finger) return []
+  return Array.isArray(finger) ? finger : [finger]
+})
 const completed = computed(
   () => text.value.length > 0 && typedIndex.value >= text.value.length
 )
@@ -175,6 +186,8 @@ onUnmounted(() => {
     <div class="lesson-text">
       <span class="line"><span class="done">{{ doneText }}</span>{{ restText }}</span>
     </div>
+
+    <Hands :active="activeFingers" />
 
     <Keyboard :highlighted="lessonKeys" />
 

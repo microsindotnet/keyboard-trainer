@@ -41,6 +41,66 @@ h1 {
   font-size: 0.9rem;
 }
 
+.hands {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.hand {
+  width: 170px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.hand-left {
+  transform: matrix(-1, 0, 0, 1, 0, 0);
+}
+
+.hand-background {
+  fill: #ffffff;
+}
+
+.hand-foreground {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 2;
+}
+
+.hand-finger-0 {
+  fill: #f4b3c2;
+}
+
+.hand-finger-1 {
+  fill: #fdcf8c;
+}
+
+.hand-finger-2 {
+  fill: #bcdd9c;
+}
+
+.hand-finger-3 {
+  fill: #a3dce0;
+}
+
+.hand-finger-4 {
+  fill: #d2b4de;
+}
+
+.hand-right .hand-finger-3 {
+  fill: #aec6e0;
+}
+
+.hand-marker {
+  fill: #ef4444;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
 .keyboard {
   width: 100%;
   max-width: 900px;
